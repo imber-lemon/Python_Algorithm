@@ -23,4 +23,11 @@
 # print(divide(7, -2))
 
 def divide(divident, divider):
-    if divident + divider > 0:
+    c = 0
+    if divident + divider > divident:
+        if divident > 0:
+            while divident >= divider:
+                divident -= divider
+                c += 1
+        else:
+
