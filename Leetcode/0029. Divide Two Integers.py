@@ -52,16 +52,32 @@
 # print(2147483648 // 3)
 
 def divide(dividend, divisor):
-    res = 0
+    if (dividend > 0 and divisor < 0) or (dividend < 0 and divisor > 0):
+        k = -1
+    else:
+        k = 1
+    res = ''
     c = 0
     num = ''
-    dividend = str(dividend)
+    zer = ''
+    dividend = str(abs(dividend))
+    divisor = abs(divisor)
     for i in range(len(dividend)):
         num += dividend[i]
-        if int(num) % divisor == 0:
-            while num > divisor:
+        if int(num) > divisor:
+            while int(num) >= divisor:
+                num = int(num)
                 num -= divisor
+                num = str(num)
                 c += 1
-            res += c * 10 ** (len(dividend) - i)
-    return res
-print(divide(2147483648, 3))
+            #print(c)
+            res += zer + str(c)
+            c = 0
+            zer = ''
+        elif int(num) > divisor and res != '':
+            zer += '0'
+    if k == 1:
+        return res
+    else:
+        return -int(res)
+print(divide(2121, 21))
