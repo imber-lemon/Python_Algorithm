@@ -57,27 +57,24 @@ def divide(dividend, divisor):
     else:
         k = 1
     res = ''
-    c = 0
     num = ''
     zer = ''
     dividend = str(abs(dividend))
     divisor = abs(divisor)
     for i in range(len(dividend)):
         num += dividend[i]
-        if int(num) > divisor:
-            while int(num) >= divisor:
-                num = int(num)
-                num -= divisor
-                num = str(num)
-                c += 1
-            #print(c)
-            res += zer + str(c)
+        if int(num) >= divisor:
             c = 0
-            zer = ''
-        elif int(num) > divisor and res != '':
-            zer += '0'
+            while int(num) >= divisor:
+                num = str(int(num) - divisor)
+                c += 1
+            res += str(c)
+        elif res != '':
+            res += '0'
+    if res == '':
+        return 0
     if k == 1:
-        return res
+        return int(res)
     else:
         return -int(res)
 print(divide(2121, 21))
