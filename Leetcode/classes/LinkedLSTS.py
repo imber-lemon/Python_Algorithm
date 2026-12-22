@@ -67,7 +67,7 @@ class LinkedList:
     def delete_linked(self):
         self.head = None
 
-    def linked_reversed(self, llist):
+    def reverse(self, llist):
         lst = llist.linked_to_lst()
         lst = lst[::-1]
         llist = lst.list_to_linked()
@@ -76,3 +76,11 @@ class LinkedList:
         cur = self.head
         for i in range(ind-1):
             cur.next = cur.next.next
+
+    def index_insert(self, data, ind):
+        cur = self.head
+        new_node = Node(data)
+        for i in range(1, ind-1):
+            cur = cur.next
+        cur.next = new_node, new_node.next = cur.next.next
+
