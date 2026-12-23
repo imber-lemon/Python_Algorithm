@@ -6,4 +6,3 @@ llist = l.list_to_linked()
 llist.index_insert(10, 4)
 lst = llist.linked_to_lst()
 print(lst)
-
