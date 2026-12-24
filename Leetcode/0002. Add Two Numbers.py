@@ -1,7 +1,15 @@
-lst = []
 c = 0
-while l1:
+lst = []
+while l1 and l2:
     sum = l1.val + l2.val + c
-    l2.val = sum % 10
+    lst.append(sum % 10)
     c = sum // 10
-return l2
+    print(sum % 10)
+    l1 = l1.next
+    l2 = l2.next
+print(lst)
+
+l3 = ListNode(lst[0])
+for i in range(1, len(lst)):
+    l3.next = ListNode(lst[i])
+return l3
